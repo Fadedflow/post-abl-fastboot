@@ -34,6 +34,24 @@
 
 其他厂商或新增机型请参阅下方多设备适配与厂商速查入口。
 
+## Redmi K70（`sm8550/xiaomi-vermeer`）实机照片
+
+> 设备所有者提供，记录当前本地运行的 PABL-FB v3.1.0 端口；最终基于最新 `main` 的镜像仍待上机复核。图中 SuSFS 内核与 vendor L1 为该机后续独立定制，不在本 PR 内。详见 [Redmi K70 适配说明](docs/adaptation/xiaomi-vermeer.md)。
+
+<p align="center">
+  <img src="docs/assets/xiaomi-vermeer-pabl-license.jpg" alt="PABL-FB 用户许可协议页" height="320">
+  <img src="docs/assets/xiaomi-vermeer-pabl-fb.jpg" alt="PABL-FB v3.1.0 主菜单：Redmi K70 / A 槽" height="320">
+</p>
+<p align="center"><sub>PABL-FB 用户许可协议页 · PABL-FB v3.1.0 主菜单（Redmi K70 / A 槽）</sub></p>
+
+<p align="center">
+  <img src="docs/assets/xiaomi-vermeer-locked-status.jpg" alt="Android：当前设备已锁定" height="320">
+  <img src="docs/assets/xiaomi-vermeer-detector.jpg" alt="春秋 Normal / 安全等级 L1 / Duck Detector" height="320">
+</p>
+<p align="center"><sub>Android：当前设备已锁定 · 春秋 Normal / 安全等级 L1 / Duck Detector</sub></p>
+
+（第 3、4 张投屏截图已裁去窗口标题栏中的设备序列号。）
+
 ## 主要功能
 
 - 三引导目标，可在 PABL-FB, UEFI ESP, Android 三个引导目标之间切换
