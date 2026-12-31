@@ -2,7 +2,7 @@
 
 [返回 README](../../README.md) | [小米（Xiaomi）设备适配速查](xiaomi.md) | [新设备适配完整指南](new-device-guide.md)
 
-本文档记录 Redmi K70（`vermeer` / 型号 `23113RKC6C`）的 PABL-FB 初始适配、验证状态与设备所有者提供的实机照片。通用移植流程与验收标准见[新设备适配完整指南](new-device-guide.md)。
+本文档记录 Redmi K70（`vermeer` / 型号 `23113RKC6C`）的 PABL-FB 初始适配与验证状态。通用移植流程与验收标准见[新设备适配完整指南](new-device-guide.md)。
 
 ## 设备与固件基线
 
@@ -54,32 +54,6 @@ ALL VERIFICATION CHECKS PASSED.
 ```
 
 - 构建产物：`uefi_vermeer_nosb_v4.img`，2,740,224 字节，SHA-256 `c97eb8a4befa3012323138a66ed07adf35ec4a0c1ced9639e6c2fd3a878f9c66`。
-
-## 实机照片（设备所有者提供）
-
-以下照片来自设备所有者的一台 Redmi K70，记录了其当前运行的本地 PABL-FB v3.1.0 端口、Android 锁定状态与检测器结果。照片对应的镜像来自此前本地构建，**不等同于**本 PR 在最新 `main` 上按上面命令重新生成的镜像；该最终镜像仍待真机复核。第 3、4 张原为远程投屏窗口截图，已裁去窗口标题栏中的个人设备序列号。
-
-### PABL-FB 用户许可协议页
-
-![Redmi K70 PABL-FB 用户许可协议页](../assets/xiaomi-vermeer-pabl-license.jpg)
-
-### PABL-FB v3.1.0 主菜单
-
-![Redmi K70 PABL-FB v3.1.0 主菜单](../assets/xiaomi-vermeer-pabl-fb.jpg)
-
-画面显示 `Device: Redmi K70 (K70)`、`Slot: _a`、`Ver: v3.1.0`，以及 Start / Reboot Options / RPMB Options / Device Info / PABL Settings 磁贴。PABL-FB 这里显示的 `State: unlocked` 是其实际启动交接状态；Android 侧显示的锁定状态见下一张。
-
-### Android 设备解锁状态页
-
-![Redmi K70 当前设备已锁定](../assets/xiaomi-vermeer-locked-status.jpg)
-
-系统页面显示“当前设备已锁定 / 手机数据处于安全状态”，记录该机在伪回锁状态下的用户可见状态。
-
-### 检测器与 Widevine L1（设备所有者本机后续定制）
-
-![Redmi K70 春秋检测 Normal / 安全等级 L1 / Duck Detector](../assets/xiaomi-vermeer-detector.jpg)
-
-春秋 Native check-Eros 显示 `Normal`，未发现高风险 Root / Hook / ROM / 密钥异常；系统信息中安全等级为 `L1`。叠加的 Duck Detector 概览显示 0 风险、22 通过、其余计数均为 0。该图内核输出为 `5.15.194-android13-8-00019-gf4321180a397`，并带 SuSFS 内核与 vendor L1 补丁——这些是设备所有者在本机部署的**后续独立定制**，不属于本 PABL-FB 设备适配 PR。
 
 ## 状态与注意事项
 
