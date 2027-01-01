@@ -51,7 +51,7 @@ APRIORI DXE {
   INF $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/FvUtilsDxe/FvUtilsDxe.inf
   INF $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf
   INF $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/PILDxe/PILDxe.inf
-  INF $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf
+  # SPSSDxe omitted post-ABL (PIL fails on nuwa without SPSS FW, unloads leaving dangling gEfiSPSSProtocolGuid; ShareKeyMintInfo is a no-op stub)
   # GlinkDxe omitted post-ABL ExitBootServices (matches uefi_app.img)
   INF MdeModulePkg/Universal/WatchdogTimerDxe/WatchdogTimer.inf
   INF $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/EmbeddedMonotonicCounter/EmbeddedMonotonicCounter.inf

@@ -868,6 +868,7 @@ def verify_universal_core(
             b"NoAVB KeyMint: RotSha256=%a\n\x00",
             b"NoAVB KeyMint: KeyMasterGetFRSAndUDS -> %r\n",
             b"NoAVB KeyMint: VBSendMilestone -> %r\n",
+            b"ShareKeyMintInfoWithSPU: ignoring stale SPSS protocol %p (not backed by loaded image)\n",
             b"KeyMasterGetFRSAndUDS: Get FRSAndUDS err",
             b"AVB2 boot blocked: AVB2 Passthrough is OFF",
             b"androidboot.verifiedbootstate=green\x00",
