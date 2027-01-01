@@ -2,6 +2,10 @@
 gAndromedaPkgTokenSpaceGuid.PcdPablEarlyVerboseScreenLog|FALSE
 gAndromedaPkgTokenSpaceGuid.PcdMipiFrameBufferWidth|1440
 gAndromedaPkgTokenSpaceGuid.PcdMipiFrameBufferHeight|3200
+# SM8550 MDSS INTF_1_TEAR_AUTOREFRESH_CONFIG offset (from HWIODxe "MDSS" base):
+# stock Panel_M2_38_0c_0a_dsc_cmd.xml sets DSIAutoRefreshFrameNumDiv=60 (1 FPS);
+# lower to 1 (60 FPS) when BIT31 AUTOREFRESH_ENABLE is active.
+gAndromedaPkgTokenSpaceGuid.PcdMipiAutoRefreshRegOffset|0x362B4
 
 # Display Caller
 gAndromedaPkgTokenSpaceGuid.PcdDisplayCallerExitDisableDisplay|TRUE

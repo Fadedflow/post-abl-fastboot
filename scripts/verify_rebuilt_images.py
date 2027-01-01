@@ -407,6 +407,18 @@ def verify_universal_core(
         h_ok = has_arm64_movz_imm16(fb_pe, h) or has_le_u32(fb_pe, h)
         assert w_ok and h_ok, f"{img_path.name}: SimpleFbDxe does not encode {w}x{h}"
 
+    overlay_dir, _ = resolve_device_dirs(cfg)
+    pcd_inc = overlay_dir / "PcdsFixedAtBuild.dsc.inc"
+    if pcd_inc.is_file():
+        m_ar = re.search(
+            r"PcdMipiAutoRefreshRegOffset\s*\|\s*([0-9A-Fa-fxX]+)",
+            pcd_inc.read_text(encoding="utf-8", errors="ignore"),
+        )
+        if m_ar and int(m_ar.group(1), 0) != 0:
+            assert b"SimpleFbDxe: MDSS AutoRefresh" in fb_pe, (
+                f"{img_path.name}: SimpleFbDxe missing MDSS AutoRefresh boost logic"
+            )
+
     for tok in vcfg.get("smbios_tokens") or []:
         assert tok.encode("ascii") in smbios_pe, (
             f"{img_path.name}: SmBiosTableDxe missing token {tok!r}"
