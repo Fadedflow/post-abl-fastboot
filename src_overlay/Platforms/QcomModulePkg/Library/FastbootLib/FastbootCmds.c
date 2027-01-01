@@ -2227,6 +2227,57 @@ FastbootGptInfoCallback (IN CONST CHAR8 *Info)
   }
 }
 
+STATIC VOID
+SyncUfsBootLunAfterGptUpdate (INT32 FlashedLun)
+{
+  CHAR8 BootDeviceType[BOOT_DEV_NAME_SIZE_MAX];
+  BOOLEAN BootPtnUpdated = FALSE;
+  Slot CurSlot = {{0}};
+  UINT32 DesiredBootLun = 0;
+  UINT32 UfsBootLun = 0;
+  UINT32 OldBootLun = 0;
+  CHAR8 Msg[MAX_RSP_SIZE];
+
+  GetRootDeviceType (BootDeviceType, BOOT_DEV_NAME_SIZE_MAX);
+  if (AsciiStrnCmp (BootDeviceType, "UFS", AsciiStrLen ("UFS")) != 0) {
+    return;
+  }
+
+  IsBootPtnUpdated (FlashedLun, &BootPtnUpdated);
+  if (!BootPtnUpdated || !PartitionHasMultiSlot (L"boot")) {
+    return;
+  }
+
+  CurSlot = GetCurrentSlotSuffix ();
+  if (StrCmp (CurSlot.Suffix, L"_a") == 0) {
+    DesiredBootLun = 0x1;
+  } else if (StrCmp (CurSlot.Suffix, L"_b") == 0) {
+    DesiredBootLun = 0x2;
+  } else {
+    return;
+  }
+
+  if (EFI_ERROR (UfsGetSetBootLun (&UfsBootLun, TRUE))) {
+    return;
+  }
+
+  if (UfsBootLun != DesiredBootLun) {
+    OldBootLun = UfsBootLun;
+    UfsBootLun = DesiredBootLun;
+    if (!EFI_ERROR (UfsGetSetBootLun (&UfsBootLun, FALSE))) {
+      AsciiSPrint (Msg, sizeof (Msg),
+                   "PABL-FB: synced UFS Boot LUN %u -> %u (active slot %s)",
+                   OldBootLun, DesiredBootLun, CurSlot.Suffix);
+      FastbootGptInfoCallback (Msg);
+    }
+  } else {
+    AsciiSPrint (Msg, sizeof (Msg),
+                 "PABL-FB: UFS Boot LUN %u matches active slot %s",
+                 UfsBootLun, CurSlot.Suffix);
+    FastbootGptInfoCallback (Msg);
+  }
+}
+
 STATIC BOOLEAN
 IsDualSlotAbTarget (IN CONST CHAR16 *PartitionName,
                     OUT CHAR16 *SlotAName,
@@ -2419,7 +2470,6 @@ CmdFlash (IN CONST CHAR8 *arg, IN VOID *data, IN UINT32 sz)
   CHAR16 SlotNames[2][MAX_GPT_NAME_SIZE];
   CHAR16 *Token = NULL;
   LunSet = FALSE;
-  UINT32 UfsBootLun = 0;
   CHAR8 BootDeviceType[BOOT_DEV_NAME_SIZE_MAX];
   /* For partition info */
   EFI_BLOCK_IO_PROTOCOL *BlockIo = NULL;
@@ -2743,14 +2793,8 @@ CmdFlash (IN CONST CHAR8 *arg, IN VOID *data, IN UINT32 sz)
   if ((!StrnCmp (PartitionName, L"partition", StrLen (L"partition"))) ||
        ((!StrnCmp (PartitionName, L"mibib", StrLen (L"mibib"))) &&
        (!AsciiStrnCmp (BootDeviceType, "NAND", AsciiStrLen ("NAND"))))) {
-    if (!AsciiStrnCmp (BootDeviceType, "UFS", AsciiStrLen ("UFS"))) {
-      UfsGetSetBootLun (&UfsBootLun, TRUE); /* True = Get */
-      if (UfsBootLun != 0x1) {
-        UfsBootLun = 0x1;
-        UfsGetSetBootLun (&UfsBootLun, FALSE); /* False = Set */
-      }
-    } else if (!AsciiStrnCmp (BootDeviceType, "EMMC", AsciiStrLen ("EMMC")) ||
-               !AsciiStrnCmp (BootDeviceType, "NVME", AsciiStrLen ("NVME"))) {
+    if (!AsciiStrnCmp (BootDeviceType, "EMMC", AsciiStrLen ("EMMC")) ||
+        !AsciiStrnCmp (BootDeviceType, "NVME", AsciiStrLen ("NVME"))) {
       Lun = NO_LUN;
       LunSet = FALSE;
     }
@@ -2794,8 +2838,10 @@ CmdFlash (IN CONST CHAR8 *arg, IN VOID *data, IN UINT32 sz)
       if (Status == EFI_SUCCESS) {
         Status = ReenumeratePartTable ();
         if (Status == EFI_SUCCESS) {
+          SyncUfsBootLunAfterGptUpdate (Lun);
           InvalidateSuperPartitionCache ();
           RefreshFastbootSuperInfo ();
+          RefreshTrailingBootVars ();
           FastbootOkay ("");
           goto out;
         }

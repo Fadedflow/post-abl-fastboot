@@ -205,8 +205,9 @@ python scripts/gpt_tool.py patch gpt_main4_original.bin --both --patch-xml patch
 # 若输入为真机已展开的 gpt_main4.bin（或附带 --disk-sectors / 回读 rawprogram4.xml），生成可直接单刷的 main/backup
 python scripts/gpt_tool.py patch stock_gpt_main4.bin --both --with-backup --out-dir patched_gpt
 
-# 将零空洞更名 GPT 无损还原回原厂分区名（xbmeta_a -> vbmeta_a, qvmfw_a/b -> pvmfw_a/b）
+# 将零空洞更名 GPT（或零属性出厂 gpt_main4/gpt_both4）还原为带合法 A/B 属性位的原厂恢复镜像
 python scripts/gpt_tool.py patch renamed_gpt_main4.bin --mode restore -o restored_stock_gpt_main4.bin
+python scripts/gpt_tool.py patch gpt_main4_or_both4_original.bin --mode restore --both --fastboot-both --out-dir restore_gpt
 
 # 仅修复手改分区表后的 CRC32（若为未展开 last_parti 的产线模板可附加 --disk-sectors）
 python scripts/gpt_tool.py patch broken_gpt_main4.bin --mode fix-crc -o fixed_gpt_main4.bin

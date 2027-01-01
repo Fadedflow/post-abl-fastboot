@@ -1883,6 +1883,70 @@ def verify_gpt4_templates() -> dict:
             assert stop_idx is not None and stop_idx > 0
             assert fb_main.entries[stop_idx - 1].name == "last_parti"
 
+        # 6. Zero-attribute factory GPT -> --mode restore --both --fastboot-both populates valid A/B attrs
+        out_dir_restore_fb = tmp_dir / "restore_fastboot_both"
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = gpt_tool.main(
+                [
+                    "patch",
+                    str(factory_path),
+                    "--mode",
+                    "restore",
+                    "--both",
+                    "--fastboot-both",
+                    "--out-dir",
+                    str(out_dir_restore_fb),
+                ]
+            )
+        assert rc == 0
+        for fname, exp_slot in (
+            ("Stock_Fastboot_GPT_both4_A.bin", "a"),
+            ("Stock_Fastboot_GPT_both4_B.bin", "b"),
+        ):
+            rfb_path = out_dir_restore_fb / fname
+            assert rfb_path.is_file(), f"Missing {fname}"
+            rfb_raw = rfb_path.read_bytes()
+            assert len(rfb_raw) == 45056, f"{fname} size {len(rfb_raw)} != 45056"
+            pair = gpt_tool.parse_gpt_both_bytes(rfb_raw)
+            assert pair is not None
+            v_rfb = gpt_tool.verify_gpt_both(
+                pair[0], pair[1], expect_layout="stock", expect_slot=exp_slot
+            )
+            assert v_rfb["ok"], f"{fname} verify failed: {v_rfb['errors']}"
+            assert v_rfb["active_slot_source"] == "attributes", f"{fname} kept zeroed attrs: {v_rfb}"
+
+        # 7. Zero-attribute factory gpt_both direct input -> default --slot keep populates A/B attrs
+        factory_both_path = tmp_dir / "Stock_GPT_both4_original.bin"
+        factory_both_bytes = gpt_tool.build_fastboot_both_bytes(factory)
+        factory_both_path.write_bytes(factory_both_bytes)
+        fb_pair_in = gpt_tool.parse_gpt_both_bytes(factory_both_bytes)
+        assert fb_pair_in is not None
+        v_in = gpt_tool.verify_gpt_both(fb_pair_in[0], fb_pair_in[1], expect_layout="stock")
+        assert any("black-screen" in w for w in v_in["warnings"]), f"Missing zero-attr warning: {v_in['warnings']}"
+        out_dir_both_in = tmp_dir / "restore_from_both_in"
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = gpt_tool.main(
+                [
+                    "patch",
+                    str(factory_both_path),
+                    "--mode",
+                    "restore",
+                    "--fastboot-both",
+                    "--out-dir",
+                    str(out_dir_both_in),
+                ]
+            )
+        assert rc == 0
+        kept_fb_path = out_dir_both_in / "Stock_GPT_both4_original.stock_fastboot_both.bin"
+        assert kept_fb_path.is_file(), f"Missing {kept_fb_path}"
+        kept_pair = gpt_tool.parse_gpt_both_bytes(kept_fb_path.read_bytes())
+        assert kept_pair is not None
+        v_kept = gpt_tool.verify_gpt_both(
+            kept_pair[0], kept_pair[1], expect_layout="stock", expect_slot="a"
+        )
+        assert v_kept["ok"], f"kept restore verify failed: {v_kept['errors']}"
+        assert v_kept["active_slot_source"] == "attributes", f"kept restore kept zeroed attrs: {v_kept}"
+
         results["gpt_tool_rename_self_test"] = "passed"
     return results
 
