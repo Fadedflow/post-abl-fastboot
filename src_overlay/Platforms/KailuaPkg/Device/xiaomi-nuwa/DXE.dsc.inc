@@ -65,4 +65,4 @@
   $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf
 
 # Omitted post-ABL components (not present in Binaries): DisplayDxe, FeatureEnablerDxe, GlinkDxe, QcomBds, QcomChargerApp, QRKSDxe, RscDxe, SPSSDxe, UsbKbDxe, VariableDxe
-#   RmVmDxe, MailboxDxe, QcomScmiDxe, QupDxe, HSUartDxe, EXFG are absent from stock OS3.0.309.0.WMBCNXM.
+#   RmVmDxe, MailboxDxe, QcomScmiDxe, QupDxe, HSUartDxe, EXFG are absent from stock OS3.0.3.0.WMBCNXM.

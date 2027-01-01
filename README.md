@@ -29,7 +29,7 @@
 | `sm8735/xiaomi-onyx` | Redmi Turbo 4 Pro（onyx / 25053RT47C） | SM8735 | ✅ |
 | `sm8475/xiaomi-mayfly` | Xiaomi 12S（mayfly / L3S，非 NO_AVB / AVB2 透传参考实现） | SM8475 | ✅ |
 | `sm8550/xiaomi-vermeer` | Redmi K70（vermeer / 23113RKC6C） | SM8550 | ✅ |
-| `sm8550/xiaomi-nuwa` | Xiaomi 13 Pro（nuwa / M2，2210132C / 2210132G） | SM8550 | ⌛️ |
+| `sm8550/xiaomi-nuwa` | Xiaomi 13 Pro（nuwa / M2，2210132C / 2210132G） | SM8550 | ✅ |
 
 ✅：完整支持；⌛️：验证中；❌：不支持
 

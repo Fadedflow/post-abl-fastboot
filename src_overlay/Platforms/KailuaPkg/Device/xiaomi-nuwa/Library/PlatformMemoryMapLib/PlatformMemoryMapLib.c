@@ -3,7 +3,7 @@
 
 /*
  * PABL-FB Xiaomi 13 Pro (xiaomi-nuwa / M2) memory map.
- * Verified against stock OS3.0.309.0.WMBCNXM xbl_config.elf uefiplat and
+ * Verified against stock OS3.0.3.0.WMBCNXM xbl_config.elf uefiplat and
  * vendor_boot.img Kalama v2 SoC DTB /reserved-memory; the memory-window
  * assertions are locked in config/devices/sm8550/xiaomi-nuwa.json.
  * PABL additions: PABL UEFI FD at 0xC7CC0000, Kernel Log at 0xF3600000,

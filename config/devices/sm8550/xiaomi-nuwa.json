@@ -232,23 +232,23 @@
       ],
       "QcomChargerDxeLA": [
         [
-          "0x7F04",
+          "0x7EB8",
           "28008052080000b9e0031faac0035fd6"
         ],
         [
-          "0xD9D8",
+          "0xD968",
           "08d490522800a072f3031faa05000014"
         ],
         [
-          "0xDDBC",
+          "0xDD4C",
           "e0031faa"
         ],
         [
-          "0xDDC4",
+          "0xDD54",
           "22038052"
         ],
         [
-          "0xDE54",
+          "0xDDE4",
           "1f000039e0031faac0035fd6"
         ]
       ],
@@ -366,16 +366,16 @@
       "QcomPkg/Drivers/ShmBridgeDxeLA/ShmBridgeDxeLA.inf": "41ebb6a6-2c19-4c02-841d-848ce004a282",
       "QcomPkg/Drivers/FvUtilsDxe/FvUtilsDxe.inf": "e2534a24-1d9a-4a54-aaec-be8836d0f45d"
     },
-    "baseline_version": "OS3.0.309.0.WMBCNXM",
-    "uefi_elf_sha256": "f02ba40ec22ef7abe67fe888110339a75cc928292107b1c0e9863ac5f84daaa8",
-    "vendor_boot_sha256": "5ad2a9dc751870fa3c367fa2833582147541f5b62b880dcbdf525003ad68cc23",
+    "baseline_version": "OS3.0.3.0.WMBCNXM",
+    "uefi_elf_sha256": "dfb74e8ee9e46bb6541f51c24e346a8917400006d944a49d5f94bf08e7b04d8c",
+    "vendor_boot_sha256": "f624763ca779890c7b2cb37adae6b3f5db58491c7982548d4b23230fe9ddd3f0",
     "android_dtb_model": "Qualcomm Technologies, Inc. Kalama v2 SoC",
-    "android_dtb_sha256": "2975a47b61fd54524d851a934e4aa251bdda2f1a5f1c9921f237e882ab168d4f",
+    "android_dtb_sha256": "2a1b58d92b2e5ff02e0242e97ed5df7da4a2ba9c2cf35b69dcd3453861ebe0e3",
     "expected_raw_files_count": 54,
     "patched_dxe_sha256": {
       "ClockDxe": "53b7c974e1921a4d594a1a6f0e2897fb28ac175e7438351d0972116d96a92f9f",
-      "PmicDxe": "a28d74f719e29a2192324ab8ceb4df18838b6e4a33d932793ec9c2224d233ac0",
-      "QcomChargerDxeLA": "ab90ee2c213ced14036d6ec4c781cb0dfa7d33acb6dabc4bee72cf923ae301fe",
+      "PmicDxe": "4564eb89ac4689a3f693fcc497c0142f39925b7065b922645b5b002980966698",
+      "QcomChargerDxeLA": "a4550653439f4011d5216a602a3e8c52a1a81bcba76be162674fabbd2d550b72",
       "QcomWDogDxe": "fdc1df65e4a809fb0f6e6dfda98c583ef1d0d4448a009064b7e125917db62d9f",
       "SPMIDxe": "c79d6b27b310766a4729890a38993f386420a431b65ce48e47cf9a1592c47393",
       "UFSDxe": "dd3756b93517bb7bafa94b7d55890cba3b864f01e148036f07afec2553259f1e",
