@@ -25,14 +25,22 @@
 - `sm8550/xiaomi-nuwa`（Xiaomi 13 Pro / `nuwa` / 内部代号 `M2` / 型号 `2210132C`、`2210132G`，SM8550 / `KailuaPkg`）：
   - 锁定 HyperOS `OS3.0.309.0.WMBCNXM`（Android 16 / bootimage SDK 33）单一原厂固件基线；`uefi.elf`（`f02ba40e...`）、`vendor_boot.img`（`5ad2a9dc...`）与 Android DTB（`Qualcomm Technologies, Inc. Kalama v2 SoC`，`2975a47b...`）的 SHA-256 均锁定在 `config/devices/sm8550/xiaomi-nuwa.json`。
   - 已实现：
-    - 复用 `KailuaPkg` SM8550 公共平台包、`KailuaSecFinder`（已模拟核验 `nuwa` 原厂 `XBLCore.te` 正常解析 `SchedIntf` 与 `SecDtb`）及经 `nuwa` 原厂 `xbl_config.elf` 与 `vendor_boot.img` 核对一致的内存映射与平台配置覆盖层
+    - 复用 `KailuaPkg` SM8550 公共平台包、`KailuaSecFinder`（已实机验证正常解析 `SchedIntf` 与 `SecDtb`）及经 `nuwa` 原厂 `xbl_config.elf` 与 `vendor_boot.img` 核对一致的内存映射与平台配置覆盖层
     - `1440x3200` LTPO CMD 模式屏幕适配（原厂 `Panel_M2_38_0c_0a_dsc_cmd.xml` 与 `Panel_M2A_42_02_0b_ltpo_dsc_cmd.xml`，启用 `PcdPablTopSafeAreaPx = 120` 顶部居中挖孔安全区与 `PcdPablEarlyVerboseScreenLog = FALSE`）
     - 36 字节开源 `ACPI/DSDT.aml` 头部桩与 72 字节空 Linux FDT 占位桩
-    - 7 个 Post-ABL DXE 补丁：其中 `ClockDxe`、`SPMIDxe`、`QcomWDogDxe`、`UFSDxe`、`UsbConfigDxe`、`QcomChargerDxeLA` 原厂二进制与 `vermeer` 完全一致，沿用已验证偏移；`PmicDxe.efi` 为独立构建批次，已重新反汇编定位偏移前移 `0x24`（`pm_post_pmic_initialization` 位于 `0x14720`、SPMI 长写包装位于 `0x1CAD0`，无 `.reloc` 重定位碰撞）
+    - 省略 `QRKSDxe` 与 `GlinkDxe`（共 65 个原厂 DXE），7 个 Post-ABL DXE 补丁：
+      - `ClockDxe`、`QcomWDogDxe`、`UFSDxe`、`UsbConfigDxe` 沿用与 `vermeer` 一致的原厂偏移
+      - `SPMIDxe`（`@0x1554` 拦截 `ReadModifyWriteLongByte`、`@0x2EAC` 跳过二次初始化）
+      - `PmicDxe`（独立构建批次，偏移前移 `0x24`：`@0x14720` 跳过 `pm_post_pmic_initialization`、`@0x19294 -> a7000014` 将依赖 ADC/SPMI 写的 `pm_chg_get_vbatt` 重定向至纯只读 SPMI QBG 的 `pm_chg_get_ocv` `@0x19530`、`@0x1CAD0` 写保护 SPMI 长写包装，全部无 `.reloc` 重定位碰撞）
+      - `QcomChargerDxeLA`（`@0x7F04` 固定 `ProjectType = 1` / `M2`、`@0xD9D8` 固定 `BATT_ID_2 = 100000` Ω、`@0xDDBC` / `@0xDDC4` 跳过 `BATT_THERM` ADC 并固定 `25` °C、`@0xDE54` 强制 `UsePmicGlink = 0` 以直走 `PmicFgProtocol` 只读 SPMI QBG 采样）
     - `OemPlatformLibXiaomi` 厂商扩展（`Vol Up + Vol Down` 快捷键、`supports_no_avb: true`）与 BootImg v4 输出（`uefi_nuwa_nosb_v4.img`）。
+  - 运行环境与注意事项：
+    - `OS3.0.309.0.WMBCNXM` 自带 `abl.elf` 已移除 `NO_AVB` 路径并硬编码走 AVB2；启动 `NO_AVB` 需配对官方签名 `OS3.0.3.0` `abl.img`（SHA-256 `7830878a36703085e7f491e1122408783bf9cd1fb24daa31758aa490241eaec1`，233,472 字节，经 `scripts/check_abl_noavb.py` 确认为保留 `LoadImageNoAuth` / `L"vbmeta_a"`），配合零空洞更名 LUN4 GPT4（`vbmeta_a -> xbmeta_a`，本机无 `pvmfw`）。若刷入新槽位后 UFS Boot LUN 与目标活动槽位不一致（原厂 `UefiLog` 报 `Boot lun: 1 and BootableSlot: _b do not match`），需先执行一次 `fastboot set_active <slot>` 同步 UFS Boot LUN。
+    - 已知低优先级（P4）显示体验现象：原厂 XBL `DisplayDxe` 依据 `Panel_M2_38_0c_0a_dsc_cmd.xml`（`DSIEnableAutoRefresh=True`、`DSIAutoRefreshFrameNumDiv=60`）将 CMD 面板硬件自动刷新配置为 60Hz / 60 = 1 FPS，导致 PABL-FB 菜单内按键画面响应偏慢。
   - 验证状态：
-    - 已通过 `scripts/extract_dxe.py` 严格基线提取（66 个原厂 DXE、7 个补丁严格校验、54 个 RawFiles 与 `vendor_boot` Kalama v2 SoC DTB 校验通过）、`bash scripts/build.sh --target sm8550/xiaomi-nuwa --clean` 干净构建，以及 `scripts/verify_rebuilt_images.py --device-spec sm8550/xiaomi-nuwa` 全部静态校验（`ALL VERIFICATION CHECKS PASSED.`）。
-    - 待实机验证：`fastboot boot` 试启动、面板点亮与挖孔安全区显示、按键与 USB Fastboot、NO_AVB 零空洞更名 LUN4 分区表（`vbmeta_a -> xbmeta_a`，本机无 `pvmfw`）与尾随内核引导。
+    - 已通过 `scripts/extract_dxe.py` 严格基线提取（65 个原厂 DXE、7 个补丁严格校验、54 个 RawFiles 与 `vendor_boot` Kalama v2 SoC DTB 校验通过）、`bash scripts/build.sh --target sm8550/xiaomi-nuwa --clean` 干净构建，以及 `scripts/verify_rebuilt_images.py --device-spec sm8550/xiaomi-nuwa` 全部静态校验（`ALL VERIFICATION CHECKS PASSED.`）。
+    - 已在 `OS3.0.309.0.WMBCNXM` + `OS3.0.3.0` `abl.img` 真机完成 PABL-FB 阶段实测：修复 `PrePi` 早期 ARM64 栈/HOB 缓存一致性问题（`ModuleEntryPoint.S` + `PrePi.c`）后，连续 11 次冷/热重启均稳定进入 PABL-FB（耗时 `6.46–6.59s`，无卡第一屏、无看门狗复位、`StockABL FDT` 交接完整）；PMIC QBG 实时电池电压读数正常（`battery-voltage: 4285 mV`、`battery-soc-ok: yes`）；USB Fastboot 响应正常（`getvar` 约 `46 ms`、`flash pabl_fb` 约 `0.45s`）；`devinfo-source: rpmb`、`vb-mode: noavb-green`、`oem-rot-vbh-source: avb2-live-chain`（3 分片 `11136` 字节）、`logfs`（`FBLOG*.TXT`）留存与 `super` 分区扫描均正常。
+    - 待实机验证：刷入尾随 `boot.img` 后的 Boot Android / Recovery / FastbootD、NO_AVB 回锁态冷启与 FBE 解密，以及 `pabl_ota_bridge` 在线 OTA 流程。
 - `sm8550/xiaomi-vermeer`（Redmi K70 / `vermeer` / 型号 `23113RKC6C`，SM8550 / `KailuaPkg`）：
   - 详细构建记录见 [Redmi K70 适配说明](xiaomi-vermeer.md)。
   - 锁定 HyperOS `OS3.0.308.0.WNKCNXM`（Android 16）单一原厂固件基线；`uefi.elf`、`vendor_boot.img` 与 Android DTB 的 SHA-256 均锁定在 `config/devices/sm8550/xiaomi-vermeer.json`。

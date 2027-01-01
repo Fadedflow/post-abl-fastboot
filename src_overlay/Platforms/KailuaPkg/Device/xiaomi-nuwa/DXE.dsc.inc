@@ -35,7 +35,6 @@
   $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/TzDxe/ScmDxeCompat.inf
   $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/TzDxe/TzDxeLA.inf
   $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/ShmBridgeDxeLA/ShmBridgeDxeLA.inf
-  $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/QRKSDxe/QRKSDxe.inf
   $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/DiskIoDxe/DiskIoDxe.inf
   $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/PartitionDxe/PartitionDxe.inf
   $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/RNGDxe/RngDxe.inf
@@ -66,5 +65,5 @@
   $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/QcomChargerDxeLA/QcomChargerDxeLA.inf
   $(PACKAGE_NAME)/Device/$(TARGET_DEVICE)/Binaries/QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf
 
-# Omitted post-ABL components (not present in Binaries): DisplayDxe, FeatureEnablerDxe, GlinkDxe, QcomBds, QcomChargerApp, RscDxe, UsbKbDxe, VariableDxe
+# Omitted post-ABL components (not present in Binaries): DisplayDxe, FeatureEnablerDxe, GlinkDxe, QcomBds, QcomChargerApp, QRKSDxe, RscDxe, UsbKbDxe, VariableDxe
 #   RmVmDxe, MailboxDxe, QcomScmiDxe, QupDxe, HSUartDxe, EXFG are absent from stock OS3.0.309.0.WMBCNXM.

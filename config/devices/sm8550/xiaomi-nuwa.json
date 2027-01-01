@@ -72,7 +72,8 @@
       "eee9c2b1-16ca-4f34-87ea-2e6d1e160cc4",
       "ea888df7-d431-44af-844c-7b29390f2758",
       "2d2e62cf-9ecf-43b7-8219-94e7fc713dfe",
-      "2b0ecdce-01ae-446e-9ffd-c4217de0340f"
+      "2b0ecdce-01ae-446e-9ffd-c4217de0340f",
+      "3cf7f36e-5a97-496a-bb4b-d4f9937fa311"
     ],
     "required_dxe_guids": {
       "FontDxe": "ed15ffd5-bc96-4107-9118-95366600188e",
@@ -174,6 +175,10 @@
       ],
       "SPMIDxe": [
         [
+          "0x1554",
+          "00008052c0035fd6"
+        ],
+        [
           "0x2EAC",
           "00008052c0035fd6"
         ]
@@ -182,6 +187,10 @@
         [
           "0x14720",
           "00008052c0035fd6"
+        ],
+        [
+          "0x19294",
+          "a7000014"
         ],
         [
           "0x1CAD0",
@@ -222,12 +231,24 @@
       ],
       "QcomChargerDxeLA": [
         [
+          "0x7F04",
+          "28008052080000b9e0031faac0035fd6"
+        ],
+        [
+          "0xD9D8",
+          "08d490522800a072f3031faa05000014"
+        ],
+        [
           "0xDDBC",
           "e0031faa"
         ],
         [
           "0xDDC4",
           "22038052"
+        ],
+        [
+          "0xDE54",
+          "1f000039e0031faac0035fd6"
         ]
       ],
       "QcomWDogDxe": [
@@ -352,10 +373,10 @@
     "expected_raw_files_count": 54,
     "patched_dxe_sha256": {
       "ClockDxe": "53b7c974e1921a4d594a1a6f0e2897fb28ac175e7438351d0972116d96a92f9f",
-      "PmicDxe": "fe60d6b77a90e97f3e5465fc97d1b53df05c6faab54f500c5ce768c70101d982",
-      "QcomChargerDxeLA": "17e346cfefa0b0aa412ad378afc69ef98783c05439ffc5f0403c2de3af826912",
+      "PmicDxe": "a28d74f719e29a2192324ab8ceb4df18838b6e4a33d932793ec9c2224d233ac0",
+      "QcomChargerDxeLA": "ab90ee2c213ced14036d6ec4c781cb0dfa7d33acb6dabc4bee72cf923ae301fe",
       "QcomWDogDxe": "fdc1df65e4a809fb0f6e6dfda98c583ef1d0d4448a009064b7e125917db62d9f",
-      "SPMIDxe": "8b5af02356f51cf316be685d3ba55efa7a742e1a5854f307469b18c03e97fd81",
+      "SPMIDxe": "c79d6b27b310766a4729890a38993f386420a431b65ce48e47cf9a1592c47393",
       "UFSDxe": "dd3756b93517bb7bafa94b7d55890cba3b864f01e148036f07afec2553259f1e",
       "UsbConfigDxe": "a655add6d4949244049dcb9659e4fd25f4ae7ff0988d2140ba37a96e1ed50455"
     }
