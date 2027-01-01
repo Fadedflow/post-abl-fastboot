@@ -39,6 +39,7 @@
 │   ├── no_avb_preinit.c          # 独立 AArch64 预初始化助手（用于 NO_AVB 场景二阶段 fstab 绑定）
 │   ├── verify_rebuilt_images.py  # 按设备配置驱动的多维度校验脚本（Core + OEM 能力矩阵 + 硬件补丁）
 │   ├── verify_oem_rot.py         # 在线/离线校验 OEM RoT、FRS devinfo 状态与 KMKD 密钥链
+│   ├── check_abl_noavb.py        # 一键拆解 abl LinuxLoader.efi 检索 UTF-16LE L"vbmeta_a"/L"vbmeta" 快速初筛 NO_AVB 支持（必要不充分条件）
 │   ├── extract_logfs.py          # 从导出的 logfs 镜像提取启动与内核崩溃日志
 │   ├── firmware_archive.py       # 从 .tgz/.tar.*/.zip 线刷包按需快速提取轻量镜像（跳过 super.img 与整包解压）
 │   ├── payload_extract.py        # 基于 HTTP Range 流式从远程/本地 Android A/B OTA payload 卡刷包按需提取分区或最小种子输入
